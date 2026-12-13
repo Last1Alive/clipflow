@@ -1,8 +1,30 @@
-# ClipFlow
+<p align="center">
+  <img src="web/brand/logo.svg" alt="ClipFlow logo" width="120" height="120"/>
+</p>
+
+<h1 align="center">ClipFlow</h1>
+
+<p align="center">
+  Turn long videos and live streams into captioned vertical clips, ready to post.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License"/>
+  <img src="https://img.shields.io/badge/python-3.10+-blue.svg" alt="Python"/>
+  <img src="https://img.shields.io/badge/ffmpeg-supported-orange.svg" alt="FFmpeg"/>
+  <img src="https://img.shields.io/badge/self--hosted-yes-purple.svg" alt="Self-hosted"/>
+</p>
+
+---
 
 ClipFlow turns long videos and live streams into captioned vertical clips, ready to post. Free and open source: run it on your own computer or server, with your own AI key.
 
 Paste a YouTube, Twitch or Kick link (or upload a file) and ClipFlow finds the moments worth clipping, cuts them to 9:16, adds word-by-word captions and a hook, and can post them to your connected accounts. It can also record a creator's live stream and clip the highlights while the stream is still running.
+
+<p align="center">
+  <img src="web/brand/demo-clean.jpg" alt="ClipFlow demo" width="600"/>
+  <br/><em>ClipFlow dashboard — clean, modern, no build step</em>
+</p>
 
 ## What ClipFlow does
 
