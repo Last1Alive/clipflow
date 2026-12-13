@@ -257,10 +257,29 @@ def _caption_words(data: dict) -> list:
 _PREVIEWS: dict = {}
 
 
+def _clean_url(url: str) -> str:
+    """Strip tracking/query parameters from video URLs so yt-dlp gets a clean link.
+    YouTube youtu.be links: keep only the path (video ID).
+    YouTube watch links: keep only the v parameter.
+    Other sites: keep as-is."""
+    from urllib.parse import urlparse, parse_qs, urlunparse, urlencode
+    u = urlparse(url.strip())
+    host = (u.hostname or "").lower()
+    if host == "youtu.be":
+        return urlunparse(("https", "youtu.be", u.path, "", "", ""))
+    if "youtube.com" in host:
+        qs = parse_qs(u.query)
+        v = qs.get("v", [""])[0]
+        if v:
+            return urlunparse(("https", "www.youtube.com", "/watch", "", urlencode({"v": v}), ""))
+        return urlunparse(("https", host, u.path, "", "", ""))
+    return url.strip()
+
+
 def preview(url: str) -> dict:
     """What the user will get from a link, checked before any work starts. The thumbnail comes back inline
     (the page may only load images from this site). Cached, so retyping a link costs nothing."""
-    url = url.strip()
+    url = _clean_url(url.strip())
     if url in _PREVIEWS:
         return _PREVIEWS[url]
     i = info(url)
