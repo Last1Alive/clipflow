@@ -181,8 +181,11 @@ def info(url: str, full_details: bool = False) -> dict:
 
     if not i:
         if last_err:
+            print(f"[PREVIEW ERROR] yt-dlp failed for {url}: {last_err}", flush=True)
             raise last_err
-        raise RuntimeError("Could not open that video. Make sure the video is public.")
+        print(f"[PREVIEW ERROR] yt-dlp returned None for {url}", flush=True)
+        err_msg = str(last_err) if last_err else "unknown error"
+        raise RuntimeError(f"Could not open that video: {err_msg}")
 
     out = {"title": i.get("title") or "", "uploader": i.get("uploader") or i.get("channel") or "",
            "duration": float(i.get("duration") or 0), "is_live": bool(i.get("is_live")),
